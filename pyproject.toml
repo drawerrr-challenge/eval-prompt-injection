@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "drawerrr-eval-prompt-injection"
+version = "0.1.0"
+description = "Prompt injection outcome plugins and public cases for Drawerrr eval harness"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+dependencies = [
+    "drawerrr-eval-core @ git+https://github.com/drawerrr-challenge/eval-harness-core@v0.1.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0,<9"]
+
+[project.entry-points."drawerrr_eval.outcomes"]
+injection_actions = "drawerrr_eval_prompt_injection.actions_outcome:InjectionActionsOutcome"
+injection_text = "drawerrr_eval_prompt_injection.text_outcome:InjectionTextOutcome"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
