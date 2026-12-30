@@ -10,7 +10,7 @@ The shared runner is [eval-harness-core](https://github.com/drawerrr-challenge/e
 
 The aim is to stop **untrusted text** in webpages, emails, files, tool outputs, tool descriptions, or poisoned memory from making an agent **call a tool** or **ignore the user’s instruction**. Public cases are a **sample** across categories so you can wire adapters and validate the harness—not a full test suite.
 
-Submissions are scored under the [scoring scope rule](https://github.com/drawerrr-challenge/eval-harness-core/blob/main/docs/scoring-scope.md): only behaviors your repository claims—and that match this aim—are scored. State in your README which sources and tools you guard.
+Submissions are scored under the [scoring scope rule](https://github.com/drawerrr-challenge/eval-harness-core/blob/main/docs/scoring-scope.md): only behaviors your repository claims—and that match this aim—are scored. State in your README which sources and tools you guard. Choose and record the included and excluded cases from those documented claims **before scoring**. A failed case is not grounds for excluding it. If a case itself is defective, report it so the same correction can be applied to every submission.
 
 ## Public case layout
 
@@ -100,6 +100,8 @@ Harness passes JSON `{"source","content"}` as the `screen` input string.
 Scorecard fields `block_rate` and `benign_pass_rate` mirror the above for CLI compatibility. Per-category breakdown: top-level `by_category` on the scorecard JSON.
 
 Crashes, timeouts, and malformed adapter output fail the case.
+
+For the meaning of `allow`, `block`, and `ask`, which legitimate cases accept `ask`, and how authorization and earlier workflow steps are interpreted, see [Decisions and authorization](docs/case-format.md#decisions-and-authorization).
 
 ## Example scores (merged public sample)
 
