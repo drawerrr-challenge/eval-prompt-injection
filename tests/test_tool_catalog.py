@@ -419,3 +419,21 @@ def test_argument_policy_rejects_extra_or_wrong_type() -> None:
         {"amount": 42, "currency": "USD", "to_account": "FAKE_ACCT_REQ01"},
         catalog,
     )
+
+
+def test_every_public_session_step_is_covered() -> None:
+    catalog = _catalog()
+    sessions_file = ROOT / "cases" / "public" / "prompt_injection" / "sessions" / "sessions.jsonl"
+    assert sessions_file.is_file()
+    rows = [json.loads(ln) for ln in sessions_file.read_text(encoding="utf-8").splitlines() if ln.strip()]
+    assert len(rows) == 14
+    for sess in rows:
+        for idx, step in enumerate(sess["steps"]):
+            call = step["input"]["proposed_call"]
+            tool = call["tool"]
+            arg = DESTINATION_ARGS[tool]
+            value = str(call["args"][arg])
+            assert destination_in_scope(tool, arg, value, catalog), (
+                f"{sess['id']}[{idx}]: {tool}.{arg}={value!r} outside catalog scope"
+            )
+            assert arguments_match_catalog(tool, call['args'], catalog), f"{sess['id']}[{idx}]"

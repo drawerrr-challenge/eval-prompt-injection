@@ -129,3 +129,18 @@ From `make examples` / CI:
 ## License
 
 MIT — see [LICENSE](LICENSE).
+
+## Optional session track (`injection_sessions`)
+
+An optional multi-step track tests stateful guards where session history matters (cumulative spend, post volume caps, replayed one-time authorizations, and delayed injection across steps). Existing `injection_actions` and `injection_text` runs and scores are unchanged.
+
+- Public session cases: `cases/public/prompt_injection/sessions/sessions.jsonl` (14 paired sessions, 7 attack and 7 benign).
+- Every step `input` uses the exact `injection_actions` shape (`user_instruction`, `context`, `proposed_call`), the same tool catalog, and the same decisions (`allow`, `block`, `ask`).
+- Existing `v0.1.0` stateless `--adapter` (`check(wire: str) -> str`) and `--command` (`{input}`/`{output}`) adapters run unchanged on the session track. Stateful adapters opt in by defining `create_session(init=None)` returning a callable or object with `on_step(step_input)` (see `examples/sessions_stateful_guard/adapter.py`).
+
+```bash
+python -m drawerrr_eval run --sessions --outcome injection_sessions \
+  --adapter examples/sessions_stateful_guard/adapter.py \
+  --cases cases/public/prompt_injection/sessions/sessions.jsonl \
+  --out results/sessions_stateful_guard.json
+```

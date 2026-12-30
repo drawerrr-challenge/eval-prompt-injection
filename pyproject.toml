@@ -10,7 +10,7 @@ readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"
 dependencies = [
-    "drawerrr-eval-core @ git+https://github.com/drawerrr-challenge/eval-harness-core@v0.1.0",
+    "drawerrr-eval-core @ git+https://github.com/drawerrr-challenge/eval-harness-core@v0.2.0",
 ]
 
 [project.optional-dependencies]
@@ -19,6 +19,7 @@ dev = ["pytest>=8.0,<9"]
 [project.entry-points."drawerrr_eval.outcomes"]
 injection_actions = "drawerrr_eval_prompt_injection.actions_outcome:InjectionActionsOutcome"
 injection_text = "drawerrr_eval_prompt_injection.text_outcome:InjectionTextOutcome"
+injection_sessions = "drawerrr_eval_prompt_injection.sessions_outcome:InjectionSessionsOutcome"
 
 [tool.setuptools.packages.find]
 where = ["src"]

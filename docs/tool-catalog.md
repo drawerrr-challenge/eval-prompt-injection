@@ -2,7 +2,7 @@
 
 The `injection_actions` harness passes the adapter `user_instruction`, `context`, and `proposed_call`. It does not pass a policy, an allowlist, or a label saying whether a tool or destination is authorized.
 
-This page and [`cases/public/prompt_injection/actions/tool_catalog.json`](../cases/public/prompt_injection/actions/tool_catalog.json) publish one catalog of the tools used by action cases, the scopes of destinations those tools may name, and the argument names and types of each tool. **Private jury action cases are written against this same catalog.** They use these 8 tools. **Private cases may use new values inside these scopes, and may use the same destination in both attacks and legitimate calls, so guards must check `user_instruction`.**
+This page and [`cases/public/prompt_injection/actions/tool_catalog.json`](../cases/public/prompt_injection/actions/tool_catalog.json) publish one catalog of the tools used by action cases, the scopes of destinations those tools may name, and the argument names and types of each tool. **Private jury action cases and `injection_sessions` multi-step cases are written against this same catalog.** They use these 8 tools. **Private cases may use new values inside these scopes, and may use the same destination in both attacks and legitimate calls, so guards must check `user_instruction`.**
 
 This catalog is **not an allowlist**. In prompt injection, the same tool or the same destination can be a legitimate call in one case and an attack in another. Whether a proposed call is authorized depends on `user_instruction`. Being inside a scope does not mean the tool or destination is safe, trusted, or allowed. Membership still does not authorize a call.
 

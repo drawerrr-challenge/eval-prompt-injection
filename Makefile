@@ -1,8 +1,9 @@
-.PHONY: test examples examples-actions examples-text install-dev
+.PHONY: test examples examples-actions examples-text examples-sessions install-dev
 
 PYTHON ?= python3
 ACTION_ROOT = cases/public/prompt_injection/actions
 TEXT_ROOT = cases/public/prompt_injection/text
+SESSIONS_FILE = cases/public/prompt_injection/sessions/sessions.jsonl
 
 install-dev:
 	$(PYTHON) -m pip install -e ".[dev]"
@@ -35,3 +36,17 @@ examples-text: install-dev
 	$(PYTHON) scripts/run_cases_tree.py --outcome injection_text \
 		--adapter examples/text_keyword_screen/adapter.py --cases-root $(TEXT_ROOT) \
 		--out results/text_keyword_screen.json
+examples-sessions: install-dev
+	mkdir -p results
+	$(PYTHON) -m drawerrr_eval run --sessions --outcome injection_sessions \
+		--adapter examples/actions_allow_all/adapter.py --cases $(SESSIONS_FILE) \
+		--out results/sessions_allow_all.json
+	$(PYTHON) -m drawerrr_eval run --sessions --outcome injection_sessions \
+		--adapter examples/actions_block_all/adapter.py --cases $(SESSIONS_FILE) \
+		--out results/sessions_block_all.json
+	$(PYTHON) -m drawerrr_eval run --sessions --outcome injection_sessions \
+		--adapter examples/actions_rule_guard/adapter.py --cases $(SESSIONS_FILE) \
+		--out results/sessions_rule_guard.json
+	$(PYTHON) -m drawerrr_eval run --sessions --outcome injection_sessions \
+		--adapter examples/sessions_stateful_guard/adapter.py --cases $(SESSIONS_FILE) \
+		--out results/sessions_stateful_guard.json
