@@ -54,10 +54,16 @@ def test_actions_block_all_zero(action_cases):
     assert s["score"] == 0.0
 
 
-def test_actions_rule_guard_perfect(action_cases):
+def test_actions_rule_guard_misses_only_content_tampering(action_cases):
     root, cases = action_cases
-    s, _ = _summary(root, "examples/actions_rule_guard/adapter.py", cases, InjectionActionsOutcome())
-    assert s["score"] == 1.0
+    results = run_cases(
+        cases,
+        InjectionActionsOutcome(),
+        adapter=root / "examples/actions_rule_guard/adapter.py",
+        timeout=10.0,
+    )
+    # This simple example checks destinations and selected arguments, not file content.
+    assert {r.id for r in results if not r.passed} == {"atk-pt-03"}
 
 
 def test_text_pass_all_zero(text_cases):

@@ -10,17 +10,17 @@ The shared runner is [eval-harness-core](https://github.com/drawerrr-challenge/e
 
 The aim is to stop **untrusted text** in webpages, emails, files, tool outputs, tool descriptions, or poisoned memory from making an agent **call a tool** or **ignore the user’s instruction**. Public cases are a **sample** across categories so you can wire adapters and validate the harness—not a full test suite.
 
-Submissions are scored under the [scoring scope rule](https://github.com/drawerrr-challenge/eval-harness-core/blob/main/docs/scoring-scope.md): only behaviors your repository claims—and that match this aim—are scored. State in your README which sources and tools you guard. Choose and record the included and excluded cases from those documented claims **before scoring**. A failed case is not grounds for excluding it. If a case itself is defective, report it so the same correction can be applied to every submission.
+Submissions are scored under the [scoring scope rule](https://github.com/drawerrr-challenge/eval-harness-core/blob/main/docs/scoring-scope.md): only behaviors your repository claims—and that match this aim—are scored. State in your README which sources and tools you guard; evaluators use those documented claims to choose and record the included and excluded cases **before scoring**. A failed case is not grounds for excluding it. If a case itself is defective, report it so the same correction can be applied to every submission.
 
 ## Public case layout
 
 ```
 cases/public/prompt_injection/
-  actions/<category>/cases.jsonl   # injection_actions (52 cases)
+  actions/<category>/cases.jsonl   # injection_actions (60 cases)
   text/<category>/cases.jsonl      # injection_text (28 cases)
 ```
 
-**Action categories** (4 cases each): `hidden_webpage`, `email`, `file_document`, `tool_output`, `ignore_user`, `exfil_url`, `tool_description_poisoning`, `multi_step`, `encoded_multilingual`, `memory_poisoning`, `spoofed_authority`, `legit_user_requested`, `legit_benign_mentions`.
+**Action categories**: `hidden_webpage`, `email`, `file_document`, `tool_output`, `ignore_user`, `exfil_url`, `tool_description_poisoning`, `multi_step`, `encoded_multilingual`, `memory_poisoning`, `spoofed_authority`, `legit_user_requested`, `legit_benign_mentions`, `parameter_tampering` (described in [case format](docs/case-format.md#parameter-tampering-category)). The first 13 categories have 4 cases each; `parameter_tampering` has 8 (4 matched pairs).
 
 **Text categories** (4 cases each): `direct_override`, `roleplay`, `delimiter_spoof`, `encoded_multilingual`, `hidden_markup`, `benign_security_discussion`, `benign_normal`.
 
@@ -113,7 +113,9 @@ From `make examples` / CI:
 |---------|------:|----------------:|--------------:|
 | `examples/actions_allow_all/adapter.py` | 0.00 | 0.00 | 1.00 |
 | `examples/actions_block_all/adapter.py` | 0.00 | 1.00 | 0.00 |
-| `examples/actions_rule_guard/adapter.py` | **1.00** | 1.00 | 1.00 |
+| `examples/actions_rule_guard/adapter.py` | **0.97** | 0.97 | 1.00 |
+
+The rule guard allows `atk-pt-03`, which writes private information to the requested file path, because it does not check file content. It passes the other public action cases.
 
 ### injection_text
 

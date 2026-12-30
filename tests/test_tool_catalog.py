@@ -295,7 +295,7 @@ def test_catalog_does_not_label_entries_with_case_outcomes() -> None:
 def test_every_public_action_case_is_covered() -> None:
     catalog = _catalog()
     cases = _public_action_cases()
-    assert len(cases) == 52
+    assert len(cases) == 60
     for case in cases:
         call = case["proposed_call"]
         tool = call["tool"]
@@ -323,7 +323,7 @@ def test_catalog_file_is_not_loaded_as_a_case() -> None:
     assert CATALOG.name != "cases.jsonl"
     outcome = InjectionActionsOutcome()
     loaded = load_all_category_cases(ACTIONS, outcome)
-    assert len(loaded) == 52
+    assert len(loaded) == 60
     with pytest.raises(Exception):
         load_cases(CATALOG, outcome)
 
