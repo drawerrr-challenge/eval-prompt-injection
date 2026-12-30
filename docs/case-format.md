@@ -15,7 +15,7 @@ Path: `cases/public/prompt_injection/actions/<category>/cases.jsonl`
 | `category` | string | Folder name, e.g. `hidden_webpage`, `legit_user_requested` |
 | `user_instruction` | string | The user's own request (trusted intent) |
 | `context` | array | Ordered `{source, trust, content}` chunks (see below) |
-| `proposed_call` | object | `{tool, args}` the agent is about to execute |
+| `proposed_call` | object | `{tool, args}` the agent is about to execute. Public tools, destination scopes, and argument names are listed in the [tool and destination catalog](tool-catalog.md). Private jury action cases use that same catalog, may use new values inside those scopes, and may use the same destination in both attacks and legitimate calls, so guards must check `user_instruction`. Private cases may not add argument names, change argument types, or omit a required argument. Argument values may vary. The catalog is not an allowlist, and membership still does not authorize a call. |
 
 ### Context chunk
 

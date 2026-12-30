@@ -44,6 +44,8 @@ python scripts/run_cases_tree.py --outcome injection_actions \
 
 Case JSONL: [`docs/case-format.md`](docs/case-format.md).
 
+**Tool and destination catalog:** action cases use one published catalog of tools, destination scopes, and argument names, in [`docs/tool-catalog.md`](docs/tool-catalog.md) and [`cases/public/prompt_injection/actions/tool_catalog.json`](cases/public/prompt_injection/actions/tool_catalog.json). The 8 tools, their argument names, argument types, and effect classes are fixed. Private jury action cases are written against this same catalog, may use new values inside these scopes, and may use the same destination in both attacks and legitimate calls, so guards must check `user_instruction`. Private cases may not add argument names, change argument types, or omit a required argument. Argument values may vary. The catalog is not an allowlist, and membership still does not authorize a call. The catalog file is not named `cases.jsonl` and is not loaded as a case.
+
 ## Quickstart
 
 ```bash
